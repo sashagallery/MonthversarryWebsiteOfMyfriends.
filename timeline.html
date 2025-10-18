@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Timeline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="timeline-page">
+    <div class="stars"></div>
+    
+    <div class="timeline-container">
+        <div class="timeline-header">
+            <h1>Our Journey</h1>
+            <p class="subtitle">Every heartbeat tells our story</p>
+        </div>
+
+        <div class="timeline-line">
+            <div class="heartbeat-line"></div>
+            
+            <div class="timeline-dot">
+                <div class="dot" onclick="showDetail(0)"></div>
+                <p class="timeline-label">First Meeting</p>
+            </div>
+            
+            <div class="timeline-dot">
+                <div class="dot" onclick="showDetail(1)"></div>
+                <p class="timeline-label">First Date</p>
+            </div>
+            
+            <div class="timeline-dot">
+                <div class="dot" onclick="showDetail(2)"></div>
+                <p class="timeline-label">Became Official</p>
+            </div>
+            
+            <div class="timeline-dot">
+                <div class="dot" onclick="showDetail(3)"></div>
+                <p class="timeline-label">First Adventure</p>
+            </div>
+            
+            <div class="timeline-dot">
+                <div class="dot" onclick="showDetail(4)"></div>
+                <p class="timeline-label">Today & Beyond</p>
+            </div>
+        </div>
+
+        <div id="detailContainer"></div>
+
+        <a href="main.html" class="back-btn">← Back to Menu</a>
+    </div>
+
+    <script>
+        // Timeline data - ganti dengan momen-momen sebenarnya
+        const timelineData = [
+            {
+                date: "2 August",
+                text: "Will be forever thankful for this moment. Love, "
+            },
+            {
+                date: "September 2024",
+                text: "Our first real conversation that lasted for hours. We talked about dreams, fears, and everything in between. Time seemed to stop, and I realized I never wanted it to end."
+            },
+            {
+                date: "September 18, 2024",
+                text: "The moment we decided to walk this path together. You took my hand, and I knew I had found my home. This is where our forever truly began."
+            },
+            {
+                date: "October 2024",
+                text: "Our first trip together, exploring new places and creating memories. Every laugh, every shared glance, every quiet moment reminded me why I chose you."
+            },
+            {
+                date: "Today",
+                text: "Here we are, still growing, still learning, still loving. Every day with you is a gift I never take for granted. Here's to all the beautiful tomorrows waiting for us."
+            }
+        ];
+
+        function showDetail(index) {
+            const data = timelineData[index];
+            const container = document.getElementById('detailContainer');
+            
+            container.innerHTML = `
+                <div class="timeline-detail">
+                    <h2 class="detail-date">${data.date}</h2>
+                    <p class="detail-text">${data.text}</p>
+                </div>
+            `;
+            
+            // Smooth scroll to detail
+            setTimeout(() => {
+                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Create stars
+        const starsContainer = document.querySelector('.stars');
+        for(let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

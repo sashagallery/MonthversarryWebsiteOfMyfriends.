@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little World</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="main-page">
+    <div class="stars"></div>
+    <div class="light-particles"></div>
+    
+    <div class="main-container">
+        <h1 class="main-title">Our Story</h1>
+        <p class="main-subtitle">Choose a chapter to explore</p>
+        
+        <div class="menu-grid">
+            <!-- Timeline Icon -->
+        
+            <!-- Gallery Icon -->
+            <a href="gallery.html" class="menu-item">
+                <div class="icon-wrapper">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                        <circle cx="6.5" cy="11.5" r="1.5"></circle>
+                        <circle cx="9.5" cy="7.5" r="1.5"></circle>
+                        <circle cx="14.5" cy="7.5" r="1.5"></circle>
+                        <circle cx="17.5" cy="11.5" r="1.5"></circle>
+                    </svg>
+                </div>
+                <span>Memories</span>
+            </a>
+            
+            <!-- Letter Icon -->
+            <a href="letter.html" class="menu-item">
+                <div class="icon-wrapper">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <span>Love Letter</span>
+            </a>
+            
+            <!-- Time Counter Icon -->
+            <a href="counter.html" class="menu-item">
+                <div class="icon-wrapper">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <span>Our Time</span>
+            </a>
+            
+            <!-- Chat Icon -->
+            <a href="chat.html" class="menu-item">
+                <div class="icon-wrapper">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <span>Our Chats</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.querySelector('.stars');
+        for(let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create light particles
+        const particlesContainer = document.querySelector('.light-particles');
+        for(let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'light-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Add bounce effect to menu items
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            item.addEventListener('mouseup', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            item.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            item.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

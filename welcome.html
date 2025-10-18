@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Letter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="welcome-letter-page">
+  <div class="stars"></div>
+  <div class="gentle-glow"></div>
+
+  <div class="letter-container">
+    <div class="letter-content">
+      <p class="typewriter" id="typewriterText"></p>
+      <button class="elegant-btn" id="nextBtn" style="opacity: 0">
+        Next
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const fullText = `Welcome, my dearest love.
+
+I hope this is okay. I know it might not be what you expected, maybe not even what you wanted—but I made this for you anyway, with trembling hands and a heart so full it aches. Here, time pauses to honor what we've built together. Each memory preserved like pressed flowers between pages,  still as tender and overwhelming as the first time I realized I was falling for you. Please, take your time wandering through these pages. Let the moments speak what my clumsy words struggle to convey. I hope you find something here that makes you smile, something that reminds you how deeply you're cherished.
+I'm so in love with you it terrifies me. So in love that I made this—imperfect as it is—just to show you a glimpse of what you mean to me.
+I hope you enjoy what I've made. I hope it's enough.
+
+— Carthie`;
+
+    const typewriterElement = document.getElementById("typewriterText");
+    const nextBtn = document.getElementById("nextBtn");
+    let charIndex = 0;
+
+    function typeWriter() {
+      if (charIndex < fullText.length) {
+        const char = fullText.charAt(charIndex);
+
+        if (char === "\n") {
+          typewriterElement.innerHTML += "<br>";
+        } else {
+          typewriterElement.innerHTML += char;
+        }
+
+        charIndex++;
+
+        // Random typing speed for natural feel
+        const typingSpeed =
+          char === "." || char === "," || char === "!" || char === "?"
+            ? 200
+            : 30 + Math.random() * 40;
+        setTimeout(typeWriter, typingSpeed);
+      } else {
+        // Show next button after typing complete
+        setTimeout(() => {
+          nextBtn.style.opacity = "1";
+        }, 500);
+      }
+    }
+
+    // Start typing after a brief delay
+    setTimeout(typeWriter, 800);
+
+    nextBtn.addEventListener("click", () => {
+      window.location.href = "main.html";
+    });
+
+    // Create stars
+    const starsContainer = document.querySelector(".stars");
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 3 + "s";
+      starsContainer.appendChild(star);
+    }
+  </script>
+</body>
+
+</html>

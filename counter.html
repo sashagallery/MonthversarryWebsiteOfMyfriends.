@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Time Together</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="counter-page">
+    <div class="stars"></div>
+    
+    <div class="counter-container">
+        <div class="counter-card">
+            <h2 class="counter-title">Together Since</h2>
+            <div class="counter-display">
+                <p class="counter-label">We've been together for</p>
+                <p class="counter-number" id="daysTogether">0</p>
+                <p class="counter-label">Memorable days</p>
+            </div>
+            
+            <div class="time-details">
+                <div class="time-unit">
+                    <div class="time-value" id="hours">0</div>
+                    <div class="time-unit-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">0</div>
+                    <div class="time-unit-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">0</div>
+                    <div class="time-unit-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="counter-card">
+            <h2 class="counter-title">Our next awaiting month.</h2>
+            <div class="counter-display">
+                <p class="counter-label">Counting down to our next 18th. </p>
+                <p class="counter-number" id="daysToAnniversary">0</p>
+                <p class="counter-label">days remaining</p>
+            </div>
+        </div>
+
+        <a href="main.html" class="back-btn">← Back to Menu</a>
+    </div>
+
+    <script>
+        // Hubungan dimulai: 1 bulan lalu tanggal 18 jam 09:54
+        const now = new Date();
+        const startDate = new Date(now.getFullYear(), now.getMonth() - 1, 18, 9, 54, 0);
+
+        function getNext18th() {
+            const now = new Date();
+            let next = new Date(now.getFullYear(), now.getMonth(), 18, 9, 54, 0);
+            if (now > next) {
+                next.setMonth(next.getMonth() + 1);
+            }
+            return next;
+        }
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            // Lama bersama
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('daysTogether').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+
+            // Hitung countdown ke tanggal 18 berikutnya
+            const nextAnniversary = getNext18th();
+            const diffToNext = nextAnniversary - now;
+            const daysToNext = Math.floor(diffToNext / (1000 * 60 * 60 * 24));
+            document.getElementById('daysToAnniversary').textContent = daysToNext;
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // Latar bintang
+        const starsContainer = document.querySelector('.stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

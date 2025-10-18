@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Our Story</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading-page">
+    <div class="stars"></div>
+    
+    <div class="loading-container">
+        <div class="loading-content">
+            <div class="loader-icon">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                </svg>
+            </div>
+            
+            <h2 class="loading-text" id="loadingText">Calculating...</h2>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <p class="loading-subtitle" id="loadingSubtitle">Gathering memories</p>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const loadingTexts = [
+            { main: "Calculating...", sub: "Counting every heartbeat" },
+            { main: "Loading our story...", sub: "Gathering precious moments" },
+            { main: "Preparing memories...", sub: "Dusting off old photographs" },
+            { main: "Almost there...", sub: "Just a moment more" }
+        ];
+        
+        let currentTextIndex = 0;
+        const progressBar = document.getElementById('progressBar');
+        const loadingText = document.getElementById('loadingText');
+        const loadingSubtitle = document.getElementById('loadingSubtitle');
+        
+        // Progress animation
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+            progress += 1;
+            progressBar.style.width = progress + '%';
+            
+            // Change text at intervals
+            if(progress === 25 || progress === 50 || progress === 75) {
+                currentTextIndex++;
+                if(currentTextIndex < loadingTexts.length) {
+                    loadingText.style.opacity = '0';
+                    loadingSubtitle.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        loadingText.textContent = loadingTexts[currentTextIndex].main;
+                        loadingSubtitle.textContent = loadingTexts[currentTextIndex].sub;
+                        loadingText.style.opacity = '1';
+                        loadingSubtitle.style.opacity = '1';
+                    }, 300);
+                }
+            }
+            
+            if(progress >= 100) {
+                clearInterval(progressInterval);
+                setTimeout(() => {
+                    showWelcome();
+                }, 500);
+            }
+        }, 50);
+
+        function showWelcome() {
+            const loadingContainer = document.querySelector('.loading-container');
+            loadingContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                loadingContainer.innerHTML = `
+                    <div class="welcome-message">
+                        <div class="sparkle-effect"></div>
+                        <h1 class="welcome-title">Hi Theseus,</h1>
+                        <p class="welcome-subtitle">Welcome back to our little world.</p>
+                        <button class="elegant-btn" onclick="goToWelcomeLetter()">Continue</button>
+                    </div>
+                `;
+                loadingContainer.style.opacity = '1';
+                
+                // Play soft sound effect (optional)
+                // const audio = new Audio('welcome-chime.mp3');
+                // audio.play();
+            }, 500);
+        }
+
+        function goToWelcomeLetter() {
+            window.location.href = 'welcome.html';
+        }
+
+        // Create stars
+        const starsContainer = document.querySelector('.stars');
+        for(let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create sparkles
+        const sparklesContainer = document.querySelector('.sparkles');
+        for(let i = 0; i < 30; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = '✨';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            sparklesContainer.appendChild(sparkle);
+        }
+    </script>
+</body>
+</html>

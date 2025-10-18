@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="letter-page">
+    <div class="stars"></div>
+    
+    <div class="envelope-container">
+        <div class="envelope">
+            <div class="letter-paper">
+                <p class="letter-header" id="letterHeader"></p>
+                <p class="letter-body" id="letterBody"></p>
+                <p class="letter-signature" id="letterSignature"></p>
+                
+                <div class="letter-progress">
+                    <div class="letter-progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <a href="main.html" class="back-btn" id="backBtn" style="opacity: 0; pointer-events: none; margin-top: 20px;">← Back to Menu</a>
+    </div>
+
+    <script>
+        // Letter content - bisa diganti sesuai keinginan
+        const letterContent = {
+            header: "Dear my love, Theseus.",
+            body: `Every word I write feels insufficient to capture what you mean to me, yet I must try—because you deserve to know how deeply you've touched my heart, how profoundly you've changed the landscape of my world. You are the strength I didn't know I needed, the kindness I didn't know still existed, the light that somehow found its way into the darkest corners of my life.
+Loving you has taught me that some things in life are meant to unfold slowly. We didn't rush into this. We let it grow naturally, patiently, and that's what makes it so profoundly real. Every day with you has been a gentle revelation, a tender discovery of who we are together.
+I am so incredibly proud of you. Proud of your resilience, your gentleness, your capacity to love despite how difficult the world can be. Proud of the way you face each day, the way you carry yourself with quiet grace, the way you make everyone around you feel seen. I watch you grow, and it fills me with such overwhelming joy—seeing you become more yourself, more confident, more radiant. You are evolving into something extraordinary, and I am honored beyond words to witness it.
+Please, my love, never think less of yourself. Never let the cruel voices in your head convince you that you are anything but remarkable. You deserve every kindness this world has to offer. You deserve gentleness, patience, understanding, and love that asks for nothing but your happiness. You deserve to be celebrated exactly as you are—flaws and all, struggles and all, beautiful chaos and all.
+When I look at you, I see someone worth cherishing. Someone whose presence makes the world softer, warmer, more bearable. You have given me so much without even realizing it—comfort in your laugh, safety in your presence, hope in your existence. You've shown me what it means to be loved without conditions, to be accepted without pretense.
+I cherish the little moments we share: your laughter that fills the room and wraps around my heart like a embrace, the way you listen when I speak as though my words are poetry, the comfortable silences we rest in where nothing needs to be said because simply being together is enough. These aren't grand gestures, yet they mean everything to me. They are the threads that weave us together, the small infinities that make up our love.
+One month. Our first month together. It feels simultaneously like a lifetime and a single, perfect breath. I cannot wait to see where we go from here—to watch you continue to blossom, to grow alongside you, to build something beautiful and true and ours.
+Thank you for being you. Thank you for your patience with me, for your gentleness, for seeing me even when I feel invisible. Thank you for letting me walk beside you through this beautiful, unpredictable life. I promise to nurture what we have, to honor your heart as the precious gift it is, and to love you with the same tenderness you've shown me—and then some.
+You are perfect in your imperfection. You are enough, just as you are. You are my safe place, my inspiration, my reason to believe in good things again.
+You are, quite simply, everything.
+Here's to our first month, my darling Theseus. Here's to all the months to come. Here's to you, to us, to this love that feels like coming home.`,
+            signature: "Forever yours, Carthie"
+        };
+
+        let headerIndex = 0;
+        let bodyIndex = 0;
+        let signatureIndex = 0;
+        let typingStage = 'header';
+
+        const headerEl = document.getElementById('letterHeader');
+        const bodyEl = document.getElementById('letterBody');
+        const signatureEl = document.getElementById('letterSignature');
+        const progressBar = document.getElementById('progressBar');
+        const backBtn = document.getElementById('backBtn');
+
+        function typeWriter() {
+            const totalLength = letterContent.header.length + letterContent.body.length + letterContent.signature.length;
+            const currentLength = headerIndex + bodyIndex + signatureIndex;
+            const progress = (currentLength / totalLength) * 100;
+            progressBar.style.width = progress + '%';
+
+            if(typingStage === 'header' && headerIndex < letterContent.header.length) {
+                headerEl.textContent += letterContent.header.charAt(headerIndex);
+                headerIndex++;
+                setTimeout(typeWriter, 50);
+            } else if(typingStage === 'header') {
+                typingStage = 'body';
+                setTimeout(typeWriter, 500);
+            } else if(typingStage === 'body' && bodyIndex < letterContent.body.length) {
+                const char = letterContent.body.charAt(bodyIndex);
+                if(char === '\n') {
+                    bodyEl.innerHTML += '<br><br>';
+                } else {
+                    bodyEl.textContent += char;
+                }
+                bodyIndex++;
+                const speed = char === '.' || char === ',' || char === '!' || char === '?' ? 100 : 30;
+                setTimeout(typeWriter, speed);
+            } else if(typingStage === 'body') {
+                typingStage = 'signature';
+                setTimeout(typeWriter, 800);
+            } else if(typingStage === 'signature' && signatureIndex < letterContent.signature.length) {
+                signatureEl.textContent += letterContent.signature.charAt(signatureIndex);
+                signatureIndex++;
+                setTimeout(typeWriter, 60);
+            } else {
+                // Typing complete
+                setTimeout(() => {
+                    backBtn.style.opacity = '1';
+                    backBtn.style.pointerEvents = 'auto';
+                }, 500);
+            }
+        }
+
+        // Start typing after brief delay
+        setTimeout(typeWriter, 1000);
+
+        // Create stars
+        const starsContainer = document.querySelector('.stars');
+        for(let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

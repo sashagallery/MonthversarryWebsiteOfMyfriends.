@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Music</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="music-page">
+    <div class="stars"></div>
+    
+    <div class="music-container">
+        <div class="vinyl-player">
+            <div class="vinyl" id="vinyl">
+                <div class="vinyl-center">
+                    <img src="bunga1.jpg" alt="Album Cover">
+                </div>
+            </div>
+        </div>
+
+        <h2 class="music-title">Our Song</h2>
+        <p class="music-artist">Carthie & Theseus</p>
+
+        <div class="music-controls">
+            <button class="control-btn" id="playBtn" onclick="togglePlay()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+            </button>
+            <button class="control-btn" id="pauseBtn" onclick="togglePlay()" style="display: none;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </button>
+        </div>
+
+        <a href="main.html" class="back-btn">← Back to Menu</a>
+    </div>
+
+    <audio id="audioPlayer" loop>
+        <!-- Ganti dengan file musik yang diinginkan -->
+        <source src="background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const vinyl = document.getElementById('vinyl');
+        const audio = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        let isPlaying = false;
+
+        function togglePlay() {
+            if(!isPlaying) {
+                audio.play();
+                vinyl.classList.add('spinning');
+                playBtn.style.display = 'none';
+                pauseBtn.style.display = 'flex';
+                isPlaying = true;
+            } else {
+                audio.pause();
+                vinyl.classList.remove('spinning');
+                playBtn.style.display = 'flex';
+                pauseBtn.style.display = 'none';
+                isPlaying = false;
+            }
+        }
+
+        // Create stars
+        const starsContainer = document.querySelector('.stars');
+        for(let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

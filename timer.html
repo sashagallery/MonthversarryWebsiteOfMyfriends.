@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Time Together</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        .stars-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #d4af37;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            margin-bottom: 50px;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 6vw, 48px);
+            color: #f4e4c1;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .subtitle {
+            font-size: clamp(16px, 3.5vw, 22px);
+            color: #c4a962;
+            font-style: italic;
+        }
+
+        /* Counter Up Section */
+        .counter-section {
+            background: rgba(26, 26, 26, 0.85);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5),
+                        0 0 30px rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+        }
+
+        .counter-section:hover {
+            border-color: #d4af37;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6),
+                        0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 4.5vw, 30px);
+            color: #d4af37;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .time-unit {
+            background: rgba(10, 10, 10, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 20px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .time-unit:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .time-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 7vw, 52px);
+            color: #d4af37;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.6); }
+            50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.9); }
+        }
+
+        .time-label {
+            font-size: clamp(14px, 3vw, 18px);
+            color: #c4a962;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .message-text {
+            font-size: clamp(16px, 3.5vw, 20px);
+            color: #f4e4c1;
+            font-style: italic;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(26, 26, 26, 0.9);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            transform: scale(1.1);
+        }
+
+        .back-btn i {
+            font-size: 20px;
+            color: #d4af37;
+        }
+
+        /* Heart animation decoration */
+        .heart-deco {
+            position: absolute;
+            font-size: 20px;
+            color: #d4af37;
+            opacity: 0;
+            animation: floatHeart 5s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translateY(-50px) scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .counter-section {
+                padding: 30px 20px;
+            }
+
+            .time-grid {
+                gap: 15px;
+            }
+
+            .time-unit {
+                padding: 15px 10px;
+            }
+
+            .back-btn {
+                top: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .back-btn i {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                margin-bottom: 30px;
+            }
+
+            .counter-section {
+                padding: 25px 15px;
+                margin-bottom: 20px;
+            }
+
+            .time-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .back-btn i {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars-bg" id="starsBg"></div>
+
+    <!-- Back Button -->
+    <div class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Our Time Together</h1>
+            <p class="subtitle">Every moment with you is a treasure</p>
+        </div>
+
+        <!-- Count Up Section -->
+        <div class="counter-section">
+            <h2 class="section-title">We've Been Together For</h2>
+            <div class="time-grid">
+                <div class="time-unit">
+                    <div class="time-number" id="daysUp">0</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="hoursUp">0</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="minutesUp">0</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="secondsUp">0</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+            <p class="message-text">
+                Every second adds another beautiful memory to our story
+            </p>
+        </div>
+
+        <!-- Count Down Section -->
+        <div class="counter-section">
+            <h2 class="section-title">Next Anniversary In</h2>
+            <div class="time-grid">
+                <div class="time-unit">
+                    <div class="time-number" id="daysDown">0</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="hoursDown">0</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="minutesDown">0</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="secondsDown">0</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+            <p class="message-text">
+                Counting down to celebrate another year of love
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // GANTI TANGGAL INI SESUAI TANGGAL MULAI HUBUNGAN
+        // Format: tahun, bulan (0-11), tanggal, jam, menit
+        const startDate = new Date(2024, 8, 18, 9, 54); // 18 September 2024, 09:54 AM
+
+        // Create twinkling stars
+        const starsBg = document.getElementById('starsBg');
+        for (let i = 0; i < 60; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsBg.appendChild(star);
+        }
+
+        // Create floating hearts decoration
+        for (let i = 0; i < 5; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-deco';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+        }
+
+        // Update counters
+        function updateCounters() {
+            const now = new Date();
+            
+            // Count Up (time together)
+            const diffMs = now - startDate;
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+            
+            document.getElementById('daysUp').textContent = days;
+            document.getElementById('hoursUp').textContent = hours;
+            document.getElementById('minutesUp').textContent = minutes;
+            document.getElementById('secondsUp').textContent = seconds;
+            
+            // Count Down (next anniversary)
+            const nextAnniversary = new Date(startDate);
+            nextAnniversary.setFullYear(now.getFullYear());
+            
+            // If this year's anniversary has passed, move to next year
+            if (now > nextAnniversary) {
+                nextAnniversary.setFullYear(now.getFullYear() + 1);
+            }
+            
+            const countdownMs = nextAnniversary - now;
+            const daysDown = Math.floor(countdownMs / (1000 * 60 * 60 * 24));
+            const hoursDown = Math.floor((countdownMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutesDown = Math.floor((countdownMs % (1000 * 60 * 60)) / (1000 * 60));
+            const secondsDown = Math.floor((countdownMs % (1000 * 60)) / 1000);
+            
+            document.getElementById('daysDown').textContent = daysDown;
+            document.getElementById('hoursDown').textContent = hoursDown;
+            document.getElementById('minutesDown').textContent = minutesDown;
+            document.getElementById('secondsDown').textContent = secondsDown;
+        }
+
+        // Update every second
+        updateCounters();
+        setInterval(updateCounters, 1000);
+
+        // Go back function
+        function goBack() {
+            document.body.style.transition = 'opacity 0.5s ease';
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'main.html';
+            }, 500);
+        }
+    </script>
+</body>
+</html>

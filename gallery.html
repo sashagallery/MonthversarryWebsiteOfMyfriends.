@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gallery-page">
+    <div class="stars"></div>
+    
+    <div class="gallery-container">
+        <div class="book-container">
+            <div class="book" id="book">
+                <div class="book-page" id="currentPage"></div>
+            </div>
+        </div>
+
+        <div class="gallery-controls">
+            <button class="nav-btn" id="prevBtn" onclick="prevPage()">◄ Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextPage()">Next ►</button>
+        </div>
+
+        <a href="main.html" class="back-btn">← Back to Menu</a>
+    </div>
+
+    <script>
+        // Gallery data - ganti dengan foto dan caption sesuai kebutuhan
+        const galleryData = [
+            {
+                left: { image: 'bunga1.jpg', caption: 'Kissed by Theseus.' },
+                right: { image: 'bunga2.jpg', caption: 'Kissed by Carthie' }
+            },
+            {
+                left: { image: 'bunga3.jpg', caption: 'My identity Card.' },
+                right: { image: 'bunga4.jpg', caption: 'His identity Card.' }
+            },
+            {
+                left: { image: 'bunga5.jpg', caption: 'Engaged.' },
+                right: { image: 'bunga6.jpg', caption: 'Perfectly bound to each other' }
+            },
+            {
+                left: { image: 'bunga7.jpg', caption: 'Your stories' },
+                right: { image: 'bunga8.jpg', caption: 'My stories.' }
+            },
+            {
+                left: { image: 'bunga9.jpg', caption: 'Grace.' },
+                right: { image: 'bunga10.jpg', caption: 'Strength' }
+            },
+            {
+                left: { image: 'bunga11.jpg', caption: '' },
+                right: { image: 'bunga12.jpg', caption: '' }
+            },
+            {
+                left: { image: 'bunga13.jpg', caption: 'Be my Mochi partner, Theseus?' },
+                right: { image: 'bunga14.jpg', caption: 'Mini us, captured beautifully.' }
+            },
+            {
+                left: { image: 'bunga15.jpg', caption: '' },
+                right: { image: 'bunga16.jpg', caption: '' }
+            }
+        ];
+
+        let currentPageIndex = 0;
+        let isFirstLoad = true;
+
+        function renderPage() {
+            const pageData = galleryData[currentPageIndex];
+            const pageElement = document.getElementById('currentPage');
+            
+            if(isFirstLoad) {
+                // First load: no animation
+                pageElement.innerHTML = `
+                    <div class="page-side">
+                        <div class="photo-frame">
+                            <img src="${pageData.left.image}" alt="${pageData.left.caption}">
+                        </div>
+                        <p class="photo-caption">${pageData.left.caption}</p>
+                    </div>
+                    <div class="page-side">
+                        <div class="photo-frame">
+                            <img src="${pageData.right.image}" alt="${pageData.right.caption}">
+                        </div>
+                        <p class="photo-caption">${pageData.right.caption}</p>
+                    </div>
+                `;
+                pageElement.classList.add('flip-in');
+                updateButtons();
+                isFirstLoad = false;
+            } else {
+                // Flip animation for navigation
+                pageElement.classList.add('flip-out');
+                
+                setTimeout(() => {
+                    pageElement.innerHTML = `
+                        <div class="page-side">
+                            <div class="photo-frame">
+                                <img src="${pageData.left.image}" alt="${pageData.left.caption}">
+                            </div>
+                            <p class="photo-caption">${pageData.left.caption}</p>
+                        </div>
+                        <div class="page-side">
+                            <div class="photo-frame">
+                                <img src="${pageData.right.image}" alt="${pageData.right.caption}">
+                            </div>
+                            <p class="photo-caption">${pageData.right.caption}</p>
+                        </div>
+                    `;
+                    
+                    pageElement.classList.remove('flip-out');
+                    pageElement.classList.add('flip-in');
+                    updateButtons();
+                }, 400);
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prevBtn').disabled = currentPageIndex === 0;
+            document.getElementById('nextBtn').disabled = currentPageIndex === galleryData.length - 1;
+        }
+
+        function prevPage() {
+            if(currentPageIndex > 0) {
+                currentPageIndex--;
+                renderPage();
+            }
+        }
+
+        function nextPage() {
+            if(currentPageIndex < galleryData.length - 1) {
+                currentPageIndex++;
+                renderPage();
+            }
+        }
+
+        // Initialize
+        renderPage();
+
+        // Create stars
+        const starsContainer = document.querySelector('.stars');
+        for(let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

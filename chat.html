@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Conversations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="chat-page">
+    <div class="stars"></div>
+    
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>Silly Daily</h1>
+            <p class="subtitle">My favorite.. recent dialog</p>
+        </div>
+
+        <div class="chat-window" id="chatWindow"></div>
+
+        <a href="main.html" class="back-btn">← Back to Menu</a>
+    </div>
+
+    <script>
+        // Chat data - percakapan Carthie dan Theseus
+        const chatMessages = [
+            { sender: "Carthie", text: "I love you and I want to sleep with you.", side: "right" },
+            { sender: "Theseus", text: "We will sleep together.", side: "left" },
+            { sender: "Theseus", text: "When I feel sleepy.", side: "left" },
+            { sender: "Theseus", text: "I will sleep.", side: "left" },
+            { sender: "Carthie", text: "Then, the way to accept and answer is to sleep with me, my love.", side: "right" },
+            { sender: "Carthie", text: "So, when will this baby going to be sleepy?", side: "right" },
+            { sender: "Theseus", text: "I want a cuddle too.", side: "left" },
+            { sender: "Carthie", text: "Let's get sleepy together first.", side: "right" },
+            { sender: "Theseus", text: "When he feels sleepy.", side: "left" },
+            { sender: "Theseus", text: "I want a cuddle first.", side: "left" },
+            { sender: "Carthie", text: "Please be sleepy for me, baby. I know you're a good one.", side: "right" },
+            { sender: "Theseus", text: "I am a funky west mafia baby.", side: "left" },
+            { sender: "Carthie", text: "Yes, you are, and even a funky west mafia baby needs my cuddle.", side: "right" },
+            { sender: "Theseus", text: "Sometimes a random stuff will cross on my mind.", side: "left" },
+            { sender: "Carthie", text: "I am that random stuff.", side: "right" },
+            { sender: "Theseus", text: "You are my wife.", side: "left" },
+            { sender: "Carthie", text: "Mhm, I am, my love. And you are my handsome husband, now let's sleep.", side: "right" },
+            { sender: "Theseus", text: "A baby doesn't need a sleep.", side: "left" },
+            { sender: "Carthie", text: "A baby does need sleep, honey bunny.", side: "right" },
+            { sender: "Theseus", text: "No way, you can't force a baby to sleep.", side: "left" },
+            { sender: "Carthie", text: "I can, with milk and my hugs.", side: "right" },
+            { sender: "Theseus", text: "I am allergic to milk.", side: "left" },
+            { sender: "Carthie", text: "What does your mom feed you when you're a baby? I'm not easily fooled, love.", side: "right" },
+            { sender: "Theseus", text: "A lemon, what else?", side: "left" },
+            { sender: "Carthie", text: "Boy..", side: "right" },
+            { sender: "Theseus", text: "Oh, right.", side: "left" },
+            { sender: "Theseus", text: "If Perseus wants to be my child, I will feed him with lemon.", side: "left" },
+            { sender: "Carthie", text: "I hope he loves lemon.", side: "right" },
+            { sender: "Theseus", text: "I do hope he is not.", side: "left" },
+            { sender: "Theseus", text: "I want to dance all day.", side: "left" },
+            { sender: "Carthie", text: "All day, not all night.", side: "right" },
+            { sender: "Carthie", text: "Stop dancing, baby, sleep.", side: "right" },
+            { sender: "Theseus", text: "I am not easily persuaded.", side: "left" },
+            { sender: "Theseus", text: "All time.", side: "left" },
+            { sender: "Carthie", text: "Oh my god.", side: "right" },
+            { sender: "Carthie", text: "Challenging..", side: "right" },
+            { sender: "Carthie", text: "Baby, sleeping?", side: "right" },
+            { sender: "Theseus", text: "...... [no responses]", side: "left" }
+        ];
+
+        const chatWindow = document.getElementById('chatWindow');
+        let messageIndex = 0;
+
+        function typeMessage(element, text, speed = 30) {
+            let charIndex = 0;
+            element.textContent = '';
+            
+            return new Promise((resolve) => {
+                function type() {
+                    if (charIndex < text.length) {
+                        element.textContent += text.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(type, speed);
+                    } else {
+                        resolve();
+                    }
+                }
+                type();
+            });
+        }
+
+        async function displayMessage() {
+            if (messageIndex < chatMessages.length) {
+                const msg = chatMessages[messageIndex];
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${msg.side}`;
+                messageDiv.style.opacity = '0';
+                
+                const senderP = document.createElement('p');
+                senderP.className = 'message-sender';
+                senderP.textContent = msg.sender;
+                
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.className = 'message-bubble';
+                
+                messageDiv.appendChild(senderP);
+                messageDiv.appendChild(bubbleDiv);
+                chatWindow.appendChild(messageDiv);
+                
+                // Fade in message
+                setTimeout(() => {
+                    messageDiv.style.opacity = '1';
+                }, 50);
+                
+                // Type effect
+                await typeMessage(bubbleDiv, msg.text, 30);
+                
+                // Scroll to bottom
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+                
+                messageIndex++;
+                
+                // Delay next message
+                setTimeout(displayMessage, 1500);
+            }
+        }
+
+        // Start
+        setTimeout(displayMessage, 1000);
+
+        // Stars animation
+        const starsContainer = document.querySelector('.stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
